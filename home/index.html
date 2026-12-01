@@ -59,7 +59,7 @@
     h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Prompt', sans-serif; }
     
     /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f1f1; }
     ::-webkit-scrollbar-thumb { background: #c084fc; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #9333ea; }
@@ -79,25 +79,50 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* Org Tree CSS */
+    /* Org Tree CSS (รองรับการเลื่อนซ้าย-ขวาอย่างอิสระ ป้องกันภาพและการ์ดตกขอบทั้งซ้ายและขวา) */
+    #org-tree-container {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
+      cursor: grab;
+      scrollbar-gutter: stable;
+    }
+    #org-tree-container.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .org-tree-inner {
+      display: inline-block;
+      width: max-content;
+      min-width: max-content;
+      padding: 12px 48px 32px 48px;
+    }
     .org-tree ul {
-      padding-top: 20px;
+      padding-top: 22px;
       position: relative;
       display: flex;
       justify-content: center;
-      margin: 0; padding-left: 0;
+      width: max-content;
+      margin: 0 auto;
+      padding-left: 0;
     }
     .org-tree li {
-      float: left; text-align: center;
+      text-align: center;
       list-style-type: none;
       position: relative;
-      padding: 20px 5px 0 5px;
+      padding: 22px 8px 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
     }
     .org-tree li::before, .org-tree li::after {
       content: '';
       position: absolute; top: 0; right: 50%;
       border-top: 2px solid #cbd5e1; /* slate-300 */
-      width: 50%; height: 20px;
+      width: 50%; height: 22px;
     }
     .org-tree li::after {
       right: auto; left: 50%;
@@ -114,16 +139,16 @@
     }
     .org-tree li:last-child::before {
       border-right: 2px solid #cbd5e1;
-      border-radius: 0 4px 0 0;
+      border-radius: 0 5px 0 0;
     }
     .org-tree li:first-child::after {
-      border-radius: 4px 0 0 0;
+      border-radius: 5px 0 0 0;
     }
     .org-tree ul ul::before {
       content: '';
       position: absolute; top: 0; left: 50%;
       border-left: 2px solid #cbd5e1;
-      width: 0; height: 20px;
+      width: 0; height: 22px;
       transform: translateX(-50%);
     }
 
@@ -185,7 +210,7 @@
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+      <button type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
@@ -198,7 +223,7 @@
         <a href="#documents" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-royal-50">เอกสารราชการ</a>
         <a href="#schools" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-royal-50">สถานศึกษา</a>
         <a href="#personnel" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-royal-50">บุคลากร</a>
-        <button onclick="openAdmissionForm(); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full mt-4 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-royal-900 text-white font-semibold shadow-md">
+        <button type="button" onclick="openAdmissionForm(); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full mt-4 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-royal-900 text-white font-semibold shadow-md">
           <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-300"></i> สมัครเรียนออนไลน์
         </button>
       </div>
@@ -298,8 +323,8 @@
           <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a2e]/40 via-transparent to-transparent pointer-events-none z-10"></div>
           
           <!-- Slider Controls -->
-          <button onclick="prevSlide()" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-black/40 text-white hover:bg-black/70 transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 backdrop-blur-sm z-20"><i data-lucide="chevron-left" class="w-5 h-5 sm:w-6 sm:h-6"></i></button>
-          <button onclick="nextSlide()" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-black/40 text-white hover:bg-black/70 transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 backdrop-blur-sm z-20"><i data-lucide="chevron-right" class="w-5 h-5 sm:w-6 sm:h-6"></i></button>
+          <button type="button" onclick="prevSlide()" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-black/40 text-white hover:bg-black/70 transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 backdrop-blur-sm z-20"><i data-lucide="chevron-left" class="w-5 h-5 sm:w-6 sm:h-6"></i></button>
+          <button type="button" onclick="nextSlide()" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-black/40 text-white hover:bg-black/70 transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 backdrop-blur-sm z-20"><i data-lucide="chevron-right" class="w-5 h-5 sm:w-6 sm:h-6"></i></button>
           
           <!-- Slider Indicators -->
           <div id="slider-indicators" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20"></div>
@@ -310,19 +335,22 @@
     <!-- SECTION: NEWS -->
     <section id="news" class="pt-12 pb-16 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
           <div>
             <h2 class="font-heading font-bold text-3xl text-royal-950">ข่าวสาร / ประกาศ</h2>
-            <p class="text-slate-500 mt-1">อัปเดตข้อมูลข่าวสารและกิจกรรมต่างๆ</p>
+            <p class="text-slate-500 mt-1">อัปเดตข้อมูลข่าวสารและกิจกรรมต่างๆ (จัดเรียงตามวันที่ประกาศล่าสุด)</p>
           </div>
-          <div class="flex gap-2 w-full sm:w-auto">
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <input type="text" id="front-news-search" oninput="filterNewsFront()" placeholder="ค้นหาข่าว..." class="px-4 py-2 border rounded-xl text-sm w-full sm:w-64 shadow-sm focus:outline-none focus:border-royal-500 focus:ring-1 focus:ring-royal-500">
-            <button onclick="filterNewsFront('all', this)" class="news-tab active bg-white text-royal-700 shadow-sm px-4 py-2 rounded-xl text-sm font-bold border transition-colors whitespace-nowrap">ทั้งหมด</button>
-            <button onclick="filterNewsFront('activity', this)" class="news-tab text-slate-600 px-4 py-2 rounded-xl text-sm font-bold border transition-colors whitespace-nowrap hover:bg-slate-50">กิจกรรม</button>
-            <button onclick="filterNewsFront('egp', this)" class="news-tab text-slate-600 px-4 py-2 rounded-xl text-sm font-bold border transition-colors whitespace-nowrap hover:bg-slate-50">จัดซื้อจัดจ้าง</button>
+            <div id="front-news-tabs" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
         <div id="front-news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <div id="front-news-more-wrap" class="mt-8 text-center hidden">
+          <button type="button" onclick="toggleShowAllNews()" id="btn-toggle-all-news" class="px-6 py-2.5 rounded-xl bg-royal-50 hover:bg-royal-100 text-royal-800 border border-royal-200 font-heading font-bold text-sm transition-colors shadow-sm">
+            แสดงข่าวสารทั้งหมด
+          </button>
+        </div>
       </div>
     </section>
 
@@ -370,17 +398,20 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-6">
           <h2 class="font-heading font-bold text-3xl text-royal-950">ทำเนียบบุคลากร</h2>
-          <p class="text-slate-500 mt-2">โครงสร้างการบริหารงาน สำนักการศึกษา</p>
+          <p class="text-slate-500 mt-2">โครงสร้างการบริหารงาน สำนักการศึกษา (คลิกที่รูปภาพเพื่อดูภาพขนาดเต็ม)</p>
         </div>
         
-        <!-- Org Filter Dropdown -->
-        <div class="flex justify-center mb-10 relative z-20">
+        <!-- Org Filter Dropdown & Center Button -->
+        <div class="flex flex-wrap justify-center items-center gap-2.5 mb-8 relative z-20">
            <select id="personnel-org-filter" onchange="renderPersonnelTreeFront(this.value)" class="px-4 py-2.5 border border-slate-200 rounded-xl text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-royal-500 max-w-sm w-full bg-white text-royal-950 font-medium cursor-pointer">
               <option value="ALL">-- แสดงโครงสร้างบุคลากรทั้งหมด --</option>
            </select>
+           <button type="button" onclick="centerOrgTree(true)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-royal-50 border border-slate-200 text-royal-900 font-heading font-semibold text-xs sm:text-sm shadow-sm transition-colors" title="จัดผู้บังคับบัญชาสูงสุดให้อยู่กึ่งกลางหน้าจอ">
+              <i data-lucide="crosshair" class="w-4 h-4 text-royal-600"></i> จัดกึ่งกลาง
+           </button>
         </div>
 
-        <div id="front-personnel-grid"></div>
+        <div id="front-personnel-grid" class="rounded-3xl bg-white/50 border border-slate-200/70 shadow-inner"></div>
       </div>
     </section>
 
@@ -428,17 +459,17 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <img src="https://img1.pic.in.th/images/logo2856b5a35c712c5ef.png" class="w-12 h-12 object-contain" />
+            <img src="https://img1.pic.in.th/images/logo2856b5a35c712c5ef.png" class="w-12 h-12 object-contain" alt="โลโก้" />
             <h3 class="font-heading font-bold text-white text-lg">สำนักการศึกษา<br/>เทศบาลนครพิษณุโลก</h3>
           </div>
-          <p>เลขที่ 458 ถนนสมอแข ตำบลในเมือง อำเภอเมือง จังหวัดพิษณุโลก 65000</p>
+          <p>เลขที่ 1299 ถนนบรมไตรโลกนารถ 2 ตำบลในเมือง อำเภอเมืองพิษณุโลก จังหวัดพิษณุโลก 65000</p>
         </div>
         <div>
           <h4 class="font-heading font-bold text-white mb-4">ช่องทางการติดต่อ</h4>
           <ul class="space-y-2">
-            <li><i data-lucide="phone" class="w-4 h-4 inline mr-2"></i> โทรศัพท์: 055-123-4567</li>
-            <li><i data-lucide="mail" class="w-4 h-4 inline mr-2"></i> อีเมล: edu@phsmun.go.th</li>
-            <li><i data-lucide="facebook" class="w-4 h-4 inline mr-2"></i> Facebook: EduPhitsanulok</li>
+            <li><i data-lucide="phone" class="w-4 h-4 inline mr-2"></i> โทรศัพท์: 055-983221</li>
+            <li><i data-lucide="mail" class="w-4 h-4 inline mr-2"></i> อีเมล: saraban@phsmun.go.th</li>
+            <li><i data-lucide="facebook" class="w-4 h-4 inline mr-2"></i> Facebook: educationphsmun</li>
           </ul>
         </div>
         <div>
@@ -475,7 +506,7 @@
         <div>
           <p class="text-[11px] font-heading font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">โซเชียลมีเดีย (Social Media)</p>
           <div class="grid grid-cols-2 gap-2">
-            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition-all group shadow-sm">
+            <a href="https://www.facebook.com/educationphsmun" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition-all group shadow-sm">
               <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <i data-lucide="facebook" class="w-4 h-4"></i>
               </div>
@@ -487,13 +518,13 @@
               </div>
               <span class="font-heading font-semibold text-xs text-slate-700 group-hover:text-emerald-700">Line Official</span>
             </a>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 transition-all group shadow-sm">
+            <a href="https://www.youtube.com/@PhsmunOfficial" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 transition-all group shadow-sm">
               <div class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <i data-lucide="youtube" class="w-4 h-4"></i>
               </div>
               <span class="font-heading font-semibold text-xs text-slate-700 group-hover:text-rose-700">YouTube</span>
             </a>
-            <a href="tel:0551234567" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 transition-all group shadow-sm">
+            <a href="tel:055-983221" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 transition-all group shadow-sm">
               <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <i data-lucide="phone-call" class="w-4 h-4"></i>
               </div>
@@ -520,10 +551,10 @@
               </div>
               <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 group-hover:text-royal-600 shrink-0"></i>
             </a>
-            <a href="https://www.moe.go.th" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200 hover:border-royal-400 hover:bg-royal-50/50 transition-all group shadow-sm">
+            <a href="https://www.moi.go.th/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200 hover:border-royal-400 hover:bg-royal-50/50 transition-all group shadow-sm">
               <div class="flex items-center gap-2.5 min-w-0">
                 <i data-lucide="book-open" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                <span class="text-xs font-medium text-slate-700 group-hover:text-royal-900 truncate">กระทรวงศึกษาธิการ</span>
+                <span class="text-xs font-medium text-slate-700 group-hover:text-royal-900 truncate">กระทรวงมหาดไทย</span>
               </div>
               <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 group-hover:text-royal-600 shrink-0"></i>
             </a>
@@ -557,7 +588,7 @@
     <!-- Top Nav Backoffice -->
     <div class="bg-royal-950 text-white border-b border-royal-800 px-6 py-3 flex justify-between items-center shrink-0 shadow-md relative z-20">
       <div class="flex items-center gap-4">
-        <img src="https://img1.pic.in.th/images/logo2856b5a35c712c5ef.png" class="w-10 h-10 object-contain" />
+        <img src="https://img1.pic.in.th/images/logo2856b5a35c712c5ef.png" class="w-10 h-10 object-contain" alt="โลโก้" />
         <div>
           <h1 class="font-heading font-bold text-lg leading-tight">ระบบจัดการหลังบ้าน (Backoffice)</h1>
           <p class="text-[10px] text-royal-300" id="bo-current-user-label">สำนักการศึกษา เทศบาลนครพิษณุโลก</p>
@@ -579,22 +610,22 @@
         <div class="p-4 border-b border-slate-100">
           <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">เมนูหลัก</p>
           <nav class="space-y-1">
-            <button onclick="setBackofficeTab('dashboard')" id="tab-dashboard" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('dashboard')" id="tab-dashboard" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="layout-dashboard" class="w-4 h-4"></i> ภาพรวม
             </button>
-            <button onclick="setBackofficeTab('sliders')" id="tab-sliders" data-perm="sliders" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('sliders')" id="tab-sliders" data-perm="sliders" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="image" class="w-4 h-4"></i> จัดการภาพสไลด์
             </button>
-            <button onclick="setBackofficeTab('news')" id="tab-news" data-perm="news" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('news')" id="tab-news" data-perm="news" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="newspaper" class="w-4 h-4"></i> ข่าวสาร/ประกาศ
             </button>
-            <button onclick="setBackofficeTab('documents')" id="tab-documents" data-perm="documents" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('documents')" id="tab-documents" data-perm="documents" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="folder-open" class="w-4 h-4"></i> เอกสารราชการ
             </button>
-            <button onclick="setBackofficeTab('schools')" id="tab-schools" data-perm="schools" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('schools')" id="tab-schools" data-perm="schools" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="school" class="w-4 h-4"></i> ข้อมูลสถานศึกษา
             </button>
-            <button onclick="setBackofficeTab('personnel')" id="tab-personnel" data-perm="personnel" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('personnel')" id="tab-personnel" data-perm="personnel" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="users" class="w-4 h-4"></i> ทำเนียบบุคลากร
             </button>
           </nav>
@@ -602,11 +633,11 @@
         <div class="p-4 border-b border-slate-100">
           <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">บริการ (E-Service)</p>
           <nav class="space-y-1">
-            <button onclick="setBackofficeTab('admissions')" id="tab-admissions" data-perm="admissions" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('admissions')" id="tab-admissions" data-perm="admissions" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="file-check" class="w-4 h-4"></i> รายชื่อผู้สมัครเรียน
               <span id="badge-adm-count" class="ml-auto bg-rose-500 text-white text-[10px] px-2 py-0.5 rounded-full hidden">0</span>
             </button>
-            <button onclick="setBackofficeTab('feedback')" id="tab-feedback" data-perm="feedback" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('feedback')" id="tab-feedback" data-perm="feedback" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="message-square" class="w-4 h-4"></i> เรื่องร้องเรียน
               <span id="badge-fb-count" class="ml-auto bg-amber-500 text-white text-[10px] px-2 py-0.5 rounded-full hidden">0</span>
             </button>
@@ -615,7 +646,7 @@
         <div class="p-4 border-b border-slate-100" id="admin-security-section">
           <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">ความปลอดภัย & สิทธิ์</p>
           <nav class="space-y-1">
-            <button onclick="setBackofficeTab('users')" id="tab-users" data-perm="users" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
+            <button type="button" onclick="setBackofficeTab('users')" id="tab-users" data-perm="users" class="bo-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-royal-50 hover:text-royal-700 text-left">
               <i data-lucide="shield" class="w-4 h-4 text-royal-600"></i> กำหนดสิทธิ์ผู้ใช้งาน
             </button>
           </nav>
@@ -626,7 +657,7 @@
       <main class="flex-1 p-6 overflow-y-auto bg-slate-50/50">
         <div class="max-w-6xl mx-auto space-y-6">
           <!-- Header dynamic text -->
-          <div class="flex justify-between items-end mb-6 border-b border-slate-200 pb-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-6 border-b border-slate-200 pb-4">
             <div>
               <h2 id="bo-page-title" class="text-2xl font-heading font-bold text-royal-950">ภาพรวมระบบ</h2>
               <p id="bo-page-subtitle" class="text-sm text-slate-500">จัดการข้อมูลและแสดงสถิติ</p>
@@ -653,7 +684,7 @@
         <button type="button" onclick="closeModal()" class="text-white/70 hover:text-white transition-colors bg-white/10 p-1.5 rounded-lg hover:bg-white/20"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="modal-body" class="p-6 overflow-y-auto space-y-4 flex-grow bg-slate-50/50 text-slate-700"></div>
-      <div id="modal-footer" class="p-4 bg-white border-t border-slate-100 flex justify-end gap-3 shrink-0"></div>
+      <div id="modal-footer" class="p-4 bg-white border-t border-slate-100 flex justify-end gap-3 shrink-0 empty:hidden"></div>
     </div>
   </div>
 
@@ -681,18 +712,72 @@
     let supabaseClient = null;
     let isConnected = false;
 
+    // ค่าเริ่มต้นสำหรับหมวดหมู่ข่าวสาร และ ระดับชั้นตำแหน่งบุคลากร
+    const DEFAULT_NEWS_CATEGORIES = [
+      { id: 'activity', label: 'ข่าวกิจกรรม' },
+      { id: 'egp', label: 'จัดซื้อจัดจ้าง e-GP' }
+    ];
+
+    const DEFAULT_PERSONNEL_LEVELS = [
+      { code: 0, label: 'นายกเทศมนตรี' },
+      { code: 1, label: 'รองนายกเทศมนตรี' },
+      { code: 2, label: 'ผู้บริหารระดับสูง' },
+      { code: 3, label: 'ผู้บริหารส่วน' },
+      { code: 4, label: 'ฝ่ายงาน' },
+      { code: 5, label: 'กลุ่มงาน' }
+    ];
+
     // Load Data State
     let DB = {
       sliders: [], schools: [], news: [], personnel: [], documents: [], admissions: [], feedback: [], staffUsers: [],
+      newsCategories: DEFAULT_NEWS_CATEGORIES.map(c => ({ ...c })),
+      personnelLevels: DEFAULT_PERSONNEL_LEVELS.map(l => ({ ...l })),
       settings: {
         headline: 'พัฒนาการศึกษา',
         subHeadline: 'เพื่ออนาคตเมืองสองแคว',
         description: 'ศูนย์กลางข้อมูล ข่าวสาร และบริการดิจิทัล สำนักการศึกษา เทศบาลนครพิษณุโลก มุ่งมั่นจัดการศึกษาอย่างมีคุณภาพ ทันสมัย บนพื้นฐานคุณธรรม'
       }
     };
-    let currentStaffUser = JSON.parse(sessionStorage.getItem('phsmun_user')) || null;
+    let currentStaffUser = null;
+    try {
+      currentStaffUser = JSON.parse(sessionStorage.getItem('phsmun_user')) || null;
+    } catch (e) {
+      currentStaffUser = null;
+    }
+
+    // ตรวจสอบและเตรียมข้อมูลหมวดหมู่ข่าว + ระดับชั้นตำแหน่งให้พร้อมเสมอ (รองรับข้อมูลเดิมในฐานข้อมูล)
+    function ensureDefaultLookups() {
+      if (!Array.isArray(DB.newsCategories) || DB.newsCategories.length === 0) {
+        DB.newsCategories = DEFAULT_NEWS_CATEGORIES.map(c => ({ ...c }));
+      }
+      // ซิงก์หมวดหมู่เดิมจากข่าวที่มีอยู่ในฐานข้อมูล (กรณีมีหมวดอื่นที่ยังไม่ถูกเก็บใน newsCategories)
+      (DB.news || []).forEach(n => {
+        if (n.category && !DB.newsCategories.some(c => c.id === n.category)) {
+          DB.newsCategories.push({
+            id: n.category,
+            label: n.categoryLabel || n.category
+          });
+        }
+      });
+
+      if (!Array.isArray(DB.personnelLevels) || DB.personnelLevels.length === 0) {
+        DB.personnelLevels = DEFAULT_PERSONNEL_LEVELS.map(l => ({ ...l }));
+      }
+      // ซิงก์ระดับชั้นเดิมจากบุคลากรที่มีอยู่ในฐานข้อมูล
+      (DB.personnel || []).forEach(p => {
+        const code = Number(p.levelCode);
+        if (!isNaN(code) && !DB.personnelLevels.some(l => Number(l.code) === code)) {
+          DB.personnelLevels.push({
+            code: code,
+            label: p.level || `ระดับ ${code}`
+          });
+        }
+      });
+      DB.personnelLevels.sort((a, b) => Number(a.code) - Number(b.code));
+    }
 
     async function saveDB() {
+      ensureDefaultLookups();
       if (isConnected && supabaseClient) {
         await supabaseClient.from('site_settings').upsert({ key: 'full_app_db', value: JSON.stringify(DB) });
       }
@@ -704,10 +789,9 @@
     
     // Helper: YouTube ID Extractor
     window.getYouTubeId = function(url) {
-        // Improved Regex for standard, short, and shorts URLs
         const match = (url||'').match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?v=|.*&v=))([^"&?\/\s]{11})/i);
         return (match && match[1]) ? match[1] : null;
-    }
+    };
 
     // Helper: Input Toggles for Media
     window.toggleHeroBgInput = function() {
@@ -715,12 +799,12 @@
         const wrapper = document.getElementById('heroBgInputWrapper');
         if(type === 'default') wrapper.classList.add('hidden');
         else wrapper.classList.remove('hidden');
-    }
+    };
     
     window.toggleSliderInput = function() {
         const t = document.getElementById('sliderType').value;
         document.getElementById('sliderFileWrapper').style.display = t === 'youtube' ? 'none' : 'block';
-    }
+    };
 
     // Image Viewer Modal
     window.viewFullImage = function(url) {
@@ -730,14 +814,14 @@
             bodyHtml: `<div class="flex justify-center p-2"><img src="${url}" class="max-w-full max-h-[70vh] rounded-xl object-contain shadow-lg" onerror="this.src='https://placehold.co/600x600/94a3b8/ffffff'"/></div>`,
             footerHtml: ''
         });
-    }
+    };
 
     // Date Formatter (Thai Format Full)
     function formatThaiDate(isoString) {
       if (!isoString) return '-';
       const months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
       const date = new Date(isoString);
-      if (isNaN(date.getTime())) return isoString; // fallback
+      if (isNaN(date.getTime())) return isoString;
       return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear() + 543}`;
     }
 
@@ -745,7 +829,7 @@
     function formatShortThaiDate(isoString) {
       if (!isoString) return '-';
       const date = new Date(isoString);
-      if (isNaN(date.getTime())) return isoString; // fallback
+      if (isNaN(date.getTime())) return isoString;
       const d = String(date.getDate()).padStart(2, '0');
       const m = String(date.getMonth() + 1).padStart(2, '0');
       const y = date.getFullYear() + 543;
@@ -764,11 +848,10 @@
     async function handleFileUpload(file) {
       if (isConnected && supabaseClient) {
         try {
-          const ext = file.name.split('.').pop();
           const cleanName = file.name.replace(/[^a-zA-Z0-9.\-]/g, '');
           const fileName = `${Date.now()}_${cleanName}`;
           
-          const { data, error } = await supabaseClient.storage.from('public_files').upload(fileName, file);
+          const { error } = await supabaseClient.storage.from('public_files').upload(fileName, file);
           if (error) throw error;
           
           const { data: urlData } = supabaseClient.storage.from('public_files').getPublicUrl(fileName);
@@ -796,8 +879,7 @@
         const t = s.type || 'image';
         if (t === 'youtube') {
            const yid = getYouTubeId(s.url);
-           // Updated embed params to prevent errors and ensure smooth loop
-           content = `<iframe src="https://www.youtube.com/embed/${yid}?autoplay=1&mute=1&loop=1&playlist=${yid}&controls=0&rel=0&playsinline=1&modestbranding=1" class="w-full h-full pointer-events-none scale-105" allow="autoplay; encrypted-media"></iframe>`;
+           content = `<iframe src="https://www.youtube.com/embed/${yid}?autoplay=1&mute=1&loop=1&playlist=${yid}&controls=0&rel=0&playsinline=1&modestbranding=1" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full pointer-events-none scale-105" allow="autoplay; encrypted-media"></iframe>`;
         } else if (t === 'video') {
            content = `<video src="${s.url}" autoplay loop muted playsinline class="w-full h-full object-contain"></video>`;
         } else {
@@ -806,7 +888,7 @@
         return `<div id="slide-item-${i}" class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0 bg-[#1a1a2e] flex items-center justify-center">${content}</div>`;
       }).join('');
 
-      indicators.innerHTML = DB.sliders.map((_, i) => `<button onclick="showSlide(${i}); startSlideTimer();" class="w-2.5 h-2.5 rounded-full transition-all ${i === 0 ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/80'}"></button>`).join('');
+      indicators.innerHTML = DB.sliders.map((_, i) => `<button type="button" onclick="showSlide(${i}); startSlideTimer();" class="w-2.5 h-2.5 rounded-full transition-all ${i === 0 ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/80'}"></button>`).join('');
       
       showSlide(0);
       startSlideTimer();
@@ -866,10 +948,19 @@
       }, 4000);
     }
 
+    // Modal Controller (ป้องกันปัญหา Timer ปิดทับ Modal ที่เพิ่งเปิดใหม่)
+    let modalCloseTimer = null;
+
     function openModal({ title, bodyHtml, footerHtml }) {
+      if (modalCloseTimer) {
+        clearTimeout(modalCloseTimer);
+        modalCloseTimer = null;
+      }
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-body').innerHTML = bodyHtml;
-      document.getElementById('modal-footer').innerHTML = footerHtml || `<button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-heading font-medium transition-colors">ปิดหน้าต่าง</button>`;
+      document.getElementById('modal-footer').innerHTML = footerHtml !== undefined
+        ? footerHtml
+        : `<button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-heading font-medium transition-colors">ปิดหน้าต่าง</button>`;
       
       const modal = document.getElementById('global-modal');
       const container = document.getElementById('modal-container');
@@ -889,14 +980,46 @@
       modal.classList.add('opacity-0');
       container.classList.add('scale-95');
       
-      setTimeout(() => {
+      if (modalCloseTimer) clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(() => {
         modal.classList.add('hidden');
         document.getElementById('modal-body').innerHTML = '';
-      }, 300);
+        modalCloseTimer = null;
+      }, 280);
+    }
+
+    // Custom Confirmation Modal (แทน confirm() ของเบราว์เซอร์)
+    let pendingConfirmAction = null;
+    function confirmActionModal(title, message, onConfirm) {
+      pendingConfirmAction = onConfirm;
+      openModal({
+        title: title,
+        bodyHtml: `
+          <div class="flex items-start gap-3 py-2">
+            <div class="p-2.5 rounded-full bg-rose-100 text-rose-600 shrink-0">
+              <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed pt-1">${escapeHtml(message)}</p>
+          </div>
+        `,
+        footerHtml: `
+          <button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-heading font-bold transition-colors">ยกเลิก</button>
+          <button type="button" onclick="runPendingConfirm()" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-heading font-bold shadow transition-colors">ยืนยันการลบ</button>
+        `
+      });
+    }
+
+    async function runPendingConfirm() {
+      const fn = pendingConfirmAction;
+      pendingConfirmAction = null;
+      closeModal();
+      if (typeof fn === 'function') await fn();
     }
 
     // --- Frontend Render Logic ---
     function renderFrontend() {
+      ensureDefaultLookups();
+
       // Setup Settings (Headline & Hero BG)
       if (!DB.settings) {
         DB.settings = { headline: 'พัฒนาการศึกษา', subHeadline: 'เพื่ออนาคตเมืองสองแคว', description: 'ศูนย์กลางข้อมูล ข่าวสาร และบริการดิจิทัล สำนักการศึกษา เทศบาลนครพิษณุโลก มุ่งมั่นจัดการศึกษาอย่างมีคุณภาพ ทันสมัย บนพื้นฐานคุณธรรม', heroBgType: 'default', heroBgUrl: '' };
@@ -909,7 +1032,7 @@
       if (heroBgContainer) {
          if (DB.settings.heroBgType === 'youtube' && DB.settings.heroBgUrl) {
             const yid = getYouTubeId(DB.settings.heroBgUrl);
-            heroBgContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${yid}?autoplay=1&mute=1&loop=1&playlist=${yid}&controls=0&rel=0&playsinline=1&modestbranding=1" class="w-full h-full object-cover scale-[1.3] md:scale-150 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
+            heroBgContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${yid}?autoplay=1&mute=1&loop=1&playlist=${yid}&controls=0&rel=0&playsinline=1&modestbranding=1" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full object-cover scale-[1.3] md:scale-150 pointer-events-none" allow="autoplay; encrypted-media"></iframe>`;
          } else if (DB.settings.heroBgType === 'video' && DB.settings.heroBgUrl) {
             heroBgContainer.innerHTML = `<video src="${DB.settings.heroBgUrl}" autoplay loop muted playsinline class="w-full h-full object-cover pointer-events-none"></video>`;
          } else if (DB.settings.heroBgType === 'image' && DB.settings.heroBgUrl) {
@@ -934,13 +1057,16 @@
         document.getElementById('metric-fb-done').textContent = DB.feedback.filter(f => f.status === 'ดำเนินการเสร็จสิ้น').length.toLocaleString();
       }
 
+      // Render Dynamic News Category Tabs & News Grid
+      renderNewsCategoryTabs();
       filterNewsFront(currentNewsCat);
 
       const dList = document.getElementById('front-documents-list');
       const docTerm = (document.getElementById('front-doc-search')?.value || '').toLowerCase();
       
-      let filteredDocs = DB.documents;
-      if (docTerm) filteredDocs = filteredDocs.filter(d => d.title.toLowerCase().includes(docTerm));
+      let filteredDocs = [...DB.documents];
+      if (docTerm) filteredDocs = filteredDocs.filter(d => (d.title || '').toLowerCase().includes(docTerm));
+      filteredDocs.sort((a, b) => (new Date(b.date).getTime() || 0) - (new Date(a.date).getTime() || 0));
       filteredDocs = filteredDocs.slice(0, 10);
 
       if (dList) {
@@ -990,70 +1116,194 @@
       lucide.createIcons();
     }
 
-    // New Function to render Personnel Tree specifically with filtering
+    // ============================================================================
+    // PERSONNEL ORG CHART (รักษาตำแหน่งผู้บังคับบัญชาสูงสุดกึ่งกลาง + ป้องกันการตกขอบ)
+    // ============================================================================
+    window.centerOrgTree = function(smooth = false) {
+      const treeContainer = document.getElementById('org-tree-container');
+      if (!treeContainer) return;
+
+      const maxScroll = treeContainer.scrollWidth - treeContainer.clientWidth;
+      if (maxScroll <= 0) {
+        treeContainer.scrollLeft = 0;
+        return;
+      }
+
+      // ค้นหาการ์ดของผู้บังคับบัญชาสูงสุด (ระดับ 0 หรือโหนดรากบนสุด)
+      const rootCards = Array.from(treeContainer.querySelectorAll('[data-org-root="true"]'));
+      let topCommanderCard = null;
+      if (rootCards.length > 0) {
+        // เลือกโหนดรากที่มี levelCode น้อยที่สุด (เช่น 0 = นายกเทศมนตรี)
+        rootCards.sort((a, b) => Number(a.dataset.levelCode) - Number(b.dataset.levelCode));
+        topCommanderCard = rootCards[0];
+      }
+
+      let targetScrollLeft = maxScroll / 2;
+      if (topCommanderCard) {
+        const containerRect = treeContainer.getBoundingClientRect();
+        const cardRect = topCommanderCard.getBoundingClientRect();
+        const cardCenterX = (cardRect.left - containerRect.left) + treeContainer.scrollLeft + (cardRect.width / 2);
+        targetScrollLeft = cardCenterX - (treeContainer.clientWidth / 2);
+      }
+
+      const clampedLeft = Math.max(0, Math.min(maxScroll, targetScrollLeft));
+      treeContainer.scrollTo({
+        left: clampedLeft,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    };
+
+    function bindOrgTreeDragScroll(treeContainer) {
+      if (!treeContainer || treeContainer.dataset.dragBound === 'true') return;
+      treeContainer.dataset.dragBound = 'true';
+
+      let isDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let hasDragged = false;
+
+      treeContainer.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isDown = true;
+        hasDragged = false;
+        startX = e.pageX - treeContainer.offsetLeft;
+        startScrollLeft = treeContainer.scrollLeft;
+        treeContainer.classList.add('is-dragging');
+      });
+
+      const handleMouseMove = (e) => {
+        if (!isDown) return;
+        const x = e.pageX - treeContainer.offsetLeft;
+        const walk = x - startX;
+        if (Math.abs(walk) > 4) {
+          hasDragged = true;
+          e.preventDefault();
+          treeContainer.scrollLeft = startScrollLeft - walk;
+        }
+      };
+
+      const handleMouseUp = () => {
+        if (!isDown) return;
+        isDown = false;
+        treeContainer.classList.remove('is-dragging');
+      };
+
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+
+      // ป้องกันการเปิดภาพขยายขณะลากเลื่อนแผนผัง
+      treeContainer.addEventListener('click', (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasDragged = false;
+        }
+      }, true);
+    }
+
     window.renderPersonnelTreeFront = function(filterId = 'ALL') {
+      ensureDefaultLookups();
       const pGrid = document.getElementById('front-personnel-grid');
       const pFilter = document.getElementById('personnel-org-filter');
       if (!pGrid) return;
       
-      // Populate Dropdown if empty
-      if (pFilter && pFilter.options.length <= 1 && DB.personnel.length > 0) {
-        // Find personnel who have children (Supervisors/Managers)
-        const parents = DB.personnel.filter(p => DB.personnel.some(child => child.parentId === p.id));
-        const options = parents.map(p => `<option value="${p.id}">เฉพาะส่วนงาน: ${escapeHtml(p.name)} (${escapeHtml(p.position)})</option>`).join('');
+      // อัปเดต Dropdown เลือกส่วนงานทุกครั้งเพื่อให้ทันสมัยตามฐานข้อมูล
+      if (pFilter) {
+        const parents = DB.personnel
+          .filter(p => DB.personnel.some(child => child.parentId === p.id))
+          .sort((a, b) => Number(a.levelCode) - Number(b.levelCode));
+        const options = parents.map(p => `<option value="${escapeHtml(p.id)}">เฉพาะส่วนงาน: ${escapeHtml(p.name)} (${escapeHtml(p.position)})</option>`).join('');
         pFilter.innerHTML = `<option value="ALL">-- แสดงโครงสร้างบุคลากรทั้งหมด --</option>${options}`;
-        pFilter.value = filterId;
+        const hasMatch = filterId === 'ALL' || parents.some(p => p.id === filterId);
+        pFilter.value = hasMatch ? filterId : 'ALL';
+        filterId = pFilter.value;
       }
 
+      const sortByLevel = (a, b) => Number(a.levelCode) - Number(b.levelCode);
+
+      // สร้าง Subtree พร้อมป้องกันการวนซ้ำไม่สิ้นสุด
       const buildSubTree = (pid) => {
-          const rootNode = { ...DB.personnel.find(p => p.id === pid), children: [] };
-          const getChildren = (node) => {
-              const children = DB.personnel.filter(p => p.parentId === node.id).map(p => ({...p, children: []}));
-              children.forEach(c => getChildren(c));
-              node.children = children;
-          };
-          getChildren(rootNode);
-          return [rootNode];
+        const rootPerson = DB.personnel.find(p => p.id === pid);
+        if (!rootPerson) return [];
+        const visited = new Set([rootPerson.id]);
+        const rootNode = { ...rootPerson, children: [] };
+        const getChildren = (node) => {
+          const children = DB.personnel
+            .filter(p => p.parentId === node.id && !visited.has(p.id))
+            .sort(sortByLevel)
+            .map(p => {
+              visited.add(p.id);
+              return { ...p, children: [] };
+            });
+          children.forEach(c => getChildren(c));
+          node.children = children;
+        };
+        getChildren(rootNode);
+        return [rootNode];
       };
 
       const buildHierarchy = (personnelList) => {
         const root = [];
         const map = {};
-        personnelList.forEach(p => { map[p.id] = { ...p, children: [] }; });
-        personnelList.forEach(p => {
-          if (p.parentId && map[p.parentId]) {
+        const sorted = [...personnelList].sort(sortByLevel);
+        sorted.forEach(p => { map[p.id] = { ...p, children: [] }; });
+        sorted.forEach(p => {
+          if (p.parentId && map[p.parentId] && p.parentId !== p.id) {
             map[p.parentId].children.push(map[p.id]);
           } else {
             root.push(map[p.id]);
           }
         });
+        root.sort(sortByLevel);
+        Object.values(map).forEach(n => n.children.sort(sortByLevel));
         return root;
       };
 
       let treeData = [];
       if (filterId === 'ALL') {
-          treeData = buildHierarchy(DB.personnel);
+        treeData = buildHierarchy(DB.personnel);
       } else {
-          treeData = buildSubTree(filterId);
+        treeData = buildSubTree(filterId);
       }
 
-      const generateTreeHtml = (nodes) => {
+      if (!treeData.length) {
+        pGrid.innerHTML = `<div class="py-12 text-center text-slate-400 font-heading text-sm">ยังไม่มีข้อมูลบุคลากรในระบบ</div>`;
+        return;
+      }
+
+      const generateTreeHtml = (nodes, isRootLevel = false, visited = new Set()) => {
         if (!nodes || nodes.length === 0) return '';
         let html = '<ul>';
         nodes.forEach(node => {
+          if (visited.has(node.id)) return;
+          const nextVisited = new Set(visited);
+          nextVisited.add(node.id);
+
+          const isTopCommander = Number(node.levelCode) === 0;
+          const rootAttr = isRootLevel ? ` data-org-root="true" data-level-code="${Number(node.levelCode)}"` : '';
+          const cardTheme = isTopCommander
+            ? 'bg-gradient-to-b from-royal-950 to-royal-900 border-gold-400 ring-4 ring-gold-400/20 shadow-lg'
+            : 'bg-white border-slate-100 hover:border-royal-200 shadow-sm hover:shadow-md';
+          const nameColor = isTopCommander ? 'text-gold-300' : 'text-royal-950';
+          const posColor = isTopCommander ? 'text-slate-200' : 'text-slate-500';
+          const lvlBadge = isTopCommander
+            ? 'bg-white/15 text-gold-200 border-white/20'
+            : 'bg-slate-50 text-slate-400 border-slate-100';
+          const avatarBorder = isTopCommander ? 'border-gold-400' : 'border-royal-50 group-hover:border-gold-300';
+
           html += `<li>`;
           html += `
-            <div class="inline-flex flex-col items-center group min-w-[130px] w-max px-4 text-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-royal-200 transition-all relative z-10 mx-auto">
-              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-4 border-royal-50 shadow-inner mb-2 group-hover:border-gold-300 transition-colors bg-slate-100 shrink-0 cursor-pointer" onclick="viewFullImage('${node.photoUrl}')" title="คลิกเพื่อดูรูปขยาย">
-                <img src="${node.photoUrl}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/94a3b8/ffffff'"/>
+            <div${rootAttr} class="inline-flex flex-col items-center group min-w-[140px] w-max px-4 text-center p-3 rounded-2xl border-2 ${cardTheme} transition-all relative z-10 mx-auto">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-4 ${avatarBorder} shadow-inner mb-2 transition-colors bg-slate-100 shrink-0 cursor-pointer" onclick="viewFullImage('${escapeHtml(node.photoUrl)}')" title="คลิกเพื่อดูรูปขยาย">
+                <img src="${escapeHtml(node.photoUrl)}" draggable="false" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/400x400/94a3b8/ffffff'"/>
               </div>
-              <h4 class="font-heading font-bold text-royal-950 text-[11px] sm:text-xs leading-tight whitespace-nowrap px-1" title="${escapeHtml(node.name)}">${escapeHtml(node.name)}</h4>
-              <p class="text-[9px] sm:text-[10px] text-slate-500 mt-0.5 line-clamp-2 leading-tight whitespace-normal max-w-[160px]" title="${escapeHtml(node.position)}">${escapeHtml(node.position)}</p>
-              <div class="mt-1.5 px-2 py-0.5 bg-slate-50 text-[8px] sm:text-[9px] rounded-md text-slate-400 border border-slate-100">${escapeHtml(node.level)}</div>
+              <h4 class="font-heading font-bold ${nameColor} text-[11px] sm:text-xs leading-tight whitespace-nowrap px-1" title="${escapeHtml(node.name)}">${escapeHtml(node.name)}</h4>
+              <p class="text-[9px] sm:text-[10px] ${posColor} mt-0.5 line-clamp-2 leading-tight whitespace-normal max-w-[175px]" title="${escapeHtml(node.position)}">${escapeHtml(node.position)}</p>
+              <div class="mt-1.5 px-2 py-0.5 text-[8px] sm:text-[9px] rounded-md border ${lvlBadge}">${escapeHtml(node.level)}</div>
             </div>
           `;
-          if (node.children.length > 0) {
-            html += generateTreeHtml(node.children);
+          if (node.children && node.children.length > 0) {
+            html += generateTreeHtml(node.children, false, nextVisited);
           }
           html += `</li>`;
         });
@@ -1061,45 +1311,96 @@
         return html;
       };
 
-      pGrid.innerHTML = `<div id="org-tree-container" class="org-tree w-full overflow-x-auto overflow-y-hidden hide-scroll pb-10 text-center scroll-smooth"><div class="inline-block min-w-max px-4">${generateTreeHtml(treeData)}</div></div>`;
+      pGrid.innerHTML = `<div id="org-tree-container" class="org-tree"><div class="org-tree-inner">${generateTreeHtml(treeData, true)}</div></div>`;
       
-      // เลื่อน Scrollbar ให้อยู่ตรงกลางอัตโนมัติ (เพื่อให้นายกเทศมนตรีอยู่ตรงกลางตั้งแต่เริ่มต้น)
-      setTimeout(() => {
-        const treeContainer = document.getElementById('org-tree-container');
-        if (treeContainer && treeContainer.scrollWidth > treeContainer.clientWidth) {
-          treeContainer.scrollLeft = (treeContainer.scrollWidth - treeContainer.clientWidth) / 2;
-        }
-      }, 50);
+      const treeContainer = document.getElementById('org-tree-container');
+      bindOrgTreeDragScroll(treeContainer);
+
+      // เลื่อน Scrollbar จัดตำแหน่งผู้บังคับบัญชาสูงสุดให้อยู่กึ่งกลางจออัตโนมัติ (รองรับทั้งก่อนและหลังฟอนต์โหลด)
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => centerOrgTree(false));
+      });
+      setTimeout(() => centerOrgTree(false), 180);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => centerOrgTree(false));
+      }
 
       lucide.createIcons();
+    };
+
+    // ============================================================================
+    // NEWS FRONT-END (Dynamic Categories + Sort by Date Descending)
+    // ============================================================================
+    let currentNewsCat = 'all';
+    let showAllNewsFront = false;
+
+    function renderNewsCategoryTabs() {
+      const tabsContainer = document.getElementById('front-news-tabs');
+      if (!tabsContainer) return;
+      ensureDefaultLookups();
+
+      const allTabs = [{ id: 'all', label: 'ทั้งหมด' }, ...DB.newsCategories];
+      if (!allTabs.some(t => t.id === currentNewsCat)) currentNewsCat = 'all';
+
+      tabsContainer.innerHTML = allTabs.map(t => {
+        const isActive = currentNewsCat === t.id;
+        const cls = isActive
+          ? 'active bg-royal-900 text-white border-royal-900 shadow-sm'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+        return `<button type="button" onclick="filterNewsFront('${escapeHtml(t.id)}')" class="news-tab px-4 py-2 rounded-xl text-sm font-bold border transition-colors whitespace-nowrap ${cls}">${escapeHtml(t.label)}</button>`;
+      }).join('');
     }
 
-    let currentNewsCat = 'all';
-    function filterNewsFront(cat, btnElement) {
-      if(cat) currentNewsCat = cat;
+    function toggleShowAllNews() {
+      showAllNewsFront = !showAllNewsFront;
+      filterNewsFront();
+    }
 
-      if(btnElement) {
-        document.querySelectorAll('.news-tab').forEach(b => {
-          b.classList.remove('active', 'bg-white', 'text-royal-700', 'shadow-sm');
-          b.classList.add('text-slate-600');
-        });
-        btnElement.classList.add('active', 'bg-white', 'text-royal-700', 'shadow-sm');
-        btnElement.classList.remove('text-slate-600');
+    function filterNewsFront(cat) {
+      if (cat !== undefined) {
+        currentNewsCat = cat;
+        showAllNewsFront = false;
+        renderNewsCategoryTabs();
       }
 
       const term = (document.getElementById('front-news-search')?.value || '').toLowerCase();
       const grid = document.getElementById('front-news-grid');
+      const moreWrap = document.getElementById('front-news-more-wrap');
+      const moreBtn = document.getElementById('btn-toggle-all-news');
       if (!grid) return;
       
-      let filtered = currentNewsCat === 'all' ? DB.news : DB.news.filter(n => n.category === currentNewsCat);
-      if (term) filtered = filtered.filter(n => n.title.toLowerCase().includes(term) || n.summary.toLowerCase().includes(term));
+      let filtered = currentNewsCat === 'all' ? [...DB.news] : DB.news.filter(n => n.category === currentNewsCat);
+      if (term) {
+        filtered = filtered.filter(n =>
+          (n.title || '').toLowerCase().includes(term) ||
+          (n.summary || '').toLowerCase().includes(term)
+        );
+      }
+
+      // จัดเรียงข่าวสาร/กิจกรรมตามวันที่ประกาศจากใหม่ไปเก่า (รองรับการอัปโหลดข่าวย้อนหลัง)
+      filtered.sort((a, b) => {
+        const timeA = a.date ? new Date(a.date).getTime() : 0;
+        const timeB = b.date ? new Date(b.date).getTime() : 0;
+        return (isNaN(timeB) ? 0 : timeB) - (isNaN(timeA) ? 0 : timeA);
+      });
+
+      const totalFound = filtered.length;
+      const limit = 12;
+      const displayed = showAllNewsFront ? filtered : filtered.slice(0, limit);
+
+      if (moreWrap && moreBtn) {
+        if (totalFound > limit) {
+          moreWrap.classList.remove('hidden');
+          moreBtn.textContent = showAllNewsFront ? 'ย่อรายการข่าวสาร' : `แสดงข่าวสารทั้งหมด (${totalFound} รายการ)`;
+        } else {
+          moreWrap.classList.add('hidden');
+        }
+      }
       
-      filtered = filtered.slice(0, 10);
-      
-      grid.innerHTML = filtered.length > 0 ? filtered.map(n => `
-        <div onclick="viewNewsDetail('${n.id}')" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all group border border-slate-100 flex flex-col h-full cursor-pointer">
+      grid.innerHTML = displayed.length > 0 ? displayed.map(n => `
+        <div onclick="viewNewsDetail('${escapeHtml(n.id)}')" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all group border border-slate-100 flex flex-col h-full cursor-pointer">
           <div class="relative h-48 overflow-hidden shrink-0 bg-slate-100">
-            <img src="${n.imageUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/ffffff'" />
+            <img src="${escapeHtml(n.imageUrl)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/ffffff'" />
             <div class="absolute top-3 left-3 px-2 py-1 rounded-md bg-white/90 backdrop-blur text-xs font-bold text-royal-800 shadow-sm">${escapeHtml(n.categoryLabel)}</div>
           </div>
           <div class="p-5 flex flex-col flex-grow">
@@ -1118,7 +1419,7 @@
       openModal({
         title: news.categoryLabel,
         bodyHtml: `
-          <img src="${news.imageUrl}" class="w-full h-48 sm:h-72 object-cover rounded-xl mb-4 shadow-sm" onerror="this.src='https://placehold.co/600x400/cbd5e1/ffffff'" />
+          <img src="${escapeHtml(news.imageUrl)}" class="w-full h-48 sm:h-72 object-cover rounded-xl mb-4 shadow-sm" onerror="this.src='https://placehold.co/600x400/cbd5e1/ffffff'" />
           <h2 class="font-heading font-bold text-2xl text-royal-950 mb-2">${escapeHtml(news.title)}</h2>
           <div class="flex items-center gap-4 text-xs text-slate-500 mb-6 border-b pb-4">
             <span class="inline-flex items-center"><i data-lucide="calendar" class="w-4 h-4 mr-1"></i> ประกาศเมื่อ: ${formatThaiDate(news.date)}</span>
@@ -1162,7 +1463,7 @@
         footerHtml: `<button type="button" onclick="closeModal()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-heading font-medium transition-colors">ปิดหน้าต่าง</button>`
       });
       lucide.createIcons();
-    }
+    };
 
     // --- E-Services Forms ---
     function openAdmissionForm() {
@@ -1188,7 +1489,7 @@
                 <label class="block text-xs font-bold mb-1">สถานศึกษาที่ต้องการ *</label>
                 <select name="schoolName" required class="w-full p-2.5 border rounded-xl bg-white">
                   <option value="">-- เลือกโรงเรียน --</option>
-                  ${DB.schools.map(s => `<option value="${s.name}">${s.name}</option>`).join('')}
+                  ${DB.schools.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join('')}
                 </select>
               </div>
               <div><label class="block text-xs font-bold mb-1">ชื่อผู้ปกครอง *</label><input type="text" name="parentName" required class="w-full p-2.5 border rounded-xl bg-white"/></div>
@@ -1536,7 +1837,7 @@
 
       if (tab === 'dashboard') {
         title.textContent = 'Dashboard ภาพรวม'; sub.textContent = 'สถิติข้อมูลภายในระบบ';
-        actions.innerHTML = `<button onclick="editSiteSettingsModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm"><i data-lucide="edit-3" class="w-4 h-4"></i> ตั้งค่าข้อความและพื้นหลังหน้าเว็บ</button>`;
+        actions.innerHTML = `<button type="button" onclick="editSiteSettingsModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm"><i data-lucide="edit-3" class="w-4 h-4"></i> ตั้งค่าข้อความและพื้นหลังหน้าเว็บ</button>`;
 
         content.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -1568,7 +1869,7 @@
       } 
       else if (tab === 'sliders') {
         title.textContent = 'จัดการภาพสไลด์'; sub.textContent = 'ภาพ/วิดีโอ ที่จะหมุนเวียนแสดง (อัตราส่วน 16:9 แนะนำ)';
-        actions.innerHTML = `<button onclick="editSliderModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มสื่อสไลด์</button>`;
+        actions.innerHTML = `<button type="button" onclick="editSliderModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มสื่อสไลด์</button>`;
         
         let rows = DB.sliders.map((s, index) => {
           const t = s.type || 'image';
@@ -1583,7 +1884,7 @@
             <td class="p-3">${preview}</td>
             <td class="p-3 text-sm text-royal-950 font-bold">${escapeHtml(s.name || 'ไม่มีชื่อ')} <span class="ml-1 px-1.5 py-0.5 rounded text-[9px] text-slate-500 bg-slate-100 font-normal uppercase border">${t}</span></td>
             <td class="p-3 text-right">
-              <button onclick="deleteSlider(${index})" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" onclick="deleteSlider(${index})" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </td>
           </tr>
           `;
@@ -1592,7 +1893,7 @@
       }
       else if (tab === 'documents') {
         title.textContent = 'เอกสารราชการ'; sub.textContent = 'อัปโหลดหรือแปะลิงก์เอกสารสำหรับให้ประชาชนดาวน์โหลด';
-        actions.innerHTML = `<button onclick="editDocumentModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="upload" class="w-4 h-4"></i> เพิ่มเอกสาร</button>`;
+        actions.innerHTML = `<button type="button" onclick="editDocumentModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="upload" class="w-4 h-4"></i> เพิ่มเอกสาร</button>`;
         
         let rows = DB.documents.map(d => `
           <tr class="border-b hover:bg-slate-50">
@@ -1600,27 +1901,39 @@
             <td class="p-3 font-bold text-sm text-royal-950">${escapeHtml(d.title)}</td>
             <td class="p-3 text-sm text-slate-500">${formatShortThaiDate(d.date)}</td>
             <td class="p-3 text-right whitespace-nowrap">
-              <button onclick="editDocumentModal('${d.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
-              <button onclick="deleteRecord('documents', '${d.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" onclick="editDocumentModal('${d.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
+              <button type="button" onclick="deleteRecord('documents', '${d.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </td>
           </tr>
         `).join('');
         content.innerHTML = `<div class="bg-white rounded-2xl border shadow-sm overflow-hidden"><table class="w-full text-left text-sm"><thead class="bg-slate-100 text-slate-600 text-xs uppercase"><tr><th class="p-4 w-16">ชนิด</th><th class="p-4">ชื่อเอกสาร</th><th class="p-4">วันที่เผยแพร่</th><th class="p-4 text-right">จัดการ</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="text-center p-8 text-slate-400">ไม่มีข้อมูลเอกสาร</td></tr>'}</tbody></table></div>`;
       }
       else if (tab === 'news') {
-        title.textContent = 'จัดการข่าวสาร'; sub.textContent = 'เพิ่ม ลบ แก้ไข ข่าวและประกาศ';
-        actions.innerHTML = `<button onclick="editNewsModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มข่าวใหม่</button>`;
+        ensureDefaultLookups();
+        title.textContent = 'จัดการข่าวสาร'; sub.textContent = 'เพิ่ม ลบ แก้ไข ข่าวและประกาศ (เรียงตามวันที่ประกาศล่าสุด)';
+        actions.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manageNewsCategoriesModal()" class="px-4 py-2 bg-white hover:bg-slate-100 text-royal-900 border border-slate-200 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm"><i data-lucide="tags" class="w-4 h-4"></i> จัดการหมวดหมู่ข่าว</button>
+            <button type="button" onclick="editNewsModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มข่าวใหม่</button>
+          </div>
+        `;
         
-        let rows = DB.news.map(n => `
+        const sortedNews = [...DB.news].sort((a, b) => {
+          const timeA = a.date ? new Date(a.date).getTime() : 0;
+          const timeB = b.date ? new Date(b.date).getTime() : 0;
+          return (isNaN(timeB) ? 0 : timeB) - (isNaN(timeA) ? 0 : timeA);
+        });
+
+        let rows = sortedNews.map(n => `
           <tr class="border-b hover:bg-slate-50">
-            <td class="p-3"><img src="${n.imageUrl}" class="w-16 h-10 object-cover rounded bg-slate-200"/></td>
+            <td class="p-3"><img src="${escapeHtml(n.imageUrl)}" class="w-16 h-10 object-cover rounded bg-slate-200"/></td>
             <td class="p-3">
               <p class="font-bold text-sm text-royal-950 line-clamp-1">${escapeHtml(n.title)}</p>
               <p class="text-xs text-slate-500">${escapeHtml(n.categoryLabel)} | ${formatShortThaiDate(n.date)}</p>
             </td>
             <td class="p-3 text-right whitespace-nowrap">
-              <button onclick="editNewsModal('${n.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
-              <button onclick="deleteRecord('news', '${n.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" onclick="editNewsModal('${n.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
+              <button type="button" onclick="deleteRecord('news', '${n.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </td>
           </tr>
         `).join('');
@@ -1628,7 +1941,7 @@
       }
       else if (tab === 'schools') {
         title.textContent = 'ข้อมูลสถานศึกษา'; sub.textContent = 'จัดการรายชื่อโรงเรียนและศูนย์เด็กเล็ก';
-        actions.innerHTML = `<button onclick="editSchoolModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มสถานศึกษา</button>`;
+        actions.innerHTML = `<button type="button" onclick="editSchoolModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มสถานศึกษา</button>`;
         
         let rows = DB.schools.map(s => `
           <tr class="border-b hover:bg-slate-50">
@@ -1640,27 +1953,33 @@
             <td class="p-3 text-center text-sm">${(s.students||0).toLocaleString()}</td>
             <td class="p-3 text-center text-sm">${(s.teachers||0).toLocaleString()}</td>
             <td class="p-3 text-right whitespace-nowrap">
-              <button onclick="editSchoolModal('${s.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
-              <button onclick="deleteRecord('schools', '${s.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" onclick="editSchoolModal('${s.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
+              <button type="button" onclick="deleteRecord('schools', '${s.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </td>
           </tr>
         `).join('');
         content.innerHTML = `<div class="bg-white rounded-2xl border shadow-sm overflow-hidden"><table class="w-full text-left text-sm"><thead class="bg-slate-100 text-slate-600 text-xs uppercase"><tr><th class="p-4 w-20">ภาพ</th><th class="p-4">ชื่อสถานศึกษา</th><th class="p-4 text-center">นร. (คน)</th><th class="p-4 text-center">ครู (คน)</th><th class="p-4 text-right">จัดการ</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="text-center p-8 text-slate-400">ไม่มีข้อมูล</td></tr>'}</tbody></table></div>`;
       }
       else if (tab === 'personnel') {
-        title.textContent = 'ทำเนียบบุคลากร'; sub.textContent = 'จัดการข้อมูลผู้บริหารและเจ้าหน้าที่ระดับต่างๆ';
-        actions.innerHTML = `<button onclick="editPersonnelModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มบุคลากร</button>`;
+        ensureDefaultLookups();
+        title.textContent = 'ทำเนียบบุคลากร'; sub.textContent = 'จัดการข้อมูลผู้บริหาร เจ้าหน้าที่ และระดับชั้นตำแหน่ง';
+        actions.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="managePersonnelLevelsModal()" class="px-4 py-2 bg-white hover:bg-slate-100 text-royal-900 border border-slate-200 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm"><i data-lucide="layers" class="w-4 h-4"></i> จัดการระดับชั้นตำแหน่ง</button>
+            <button type="button" onclick="editPersonnelModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> เพิ่มบุคลากร</button>
+          </div>
+        `;
         
-        let sortedPersonnel = [...DB.personnel].sort((a,b) => a.levelCode - b.levelCode);
+        let sortedPersonnel = [...DB.personnel].sort((a,b) => Number(a.levelCode) - Number(b.levelCode));
         let rows = sortedPersonnel.map(p => `
           <tr class="border-b hover:bg-slate-50">
             <td class="p-3"><img src="${p.photoUrl || 'https://placehold.co/400x400/94a3b8/ffffff'}" class="w-10 h-10 object-cover rounded-full bg-slate-200 border"/></td>
             <td class="p-3 text-sm font-bold text-royal-950">${escapeHtml(p.name)}</td>
             <td class="p-3 text-sm text-slate-600">${escapeHtml(p.position)}</td>
-            <td class="p-3"><span class="px-2 py-1 rounded bg-slate-100 text-slate-600 text-[10px] font-bold border">${escapeHtml(p.level)}</span></td>
+            <td class="p-3"><span class="px-2 py-1 rounded bg-slate-100 text-slate-600 text-[10px] font-bold border">ระดับ ${p.levelCode} : ${escapeHtml(p.level)}</span></td>
             <td class="p-3 text-right whitespace-nowrap">
-              <button onclick="editPersonnelModal('${p.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
-              <button onclick="deleteRecord('personnel', '${p.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" onclick="editPersonnelModal('${p.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
+              <button type="button" onclick="deleteRecord('personnel', '${p.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </td>
           </tr>
         `).join('');
@@ -1675,7 +1994,7 @@
             <td class="p-3 text-sm">${escapeHtml(a.schoolName)}</td>
             <td class="p-3"><span class="px-2.5 py-1 rounded-full ${a.status === 'อนุมัติแล้ว' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} text-xs font-bold">${escapeHtml(a.status)}</span></td>
             <td class="p-3 text-right">
-              <button onclick="approveAdmission('${a.id}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-colors">อนุมัติ</button>
+              <button type="button" onclick="approveAdmission('${a.id}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-colors">อนุมัติ</button>
             </td>
           </tr>
         `).join('');
@@ -1696,8 +2015,8 @@
               <td class="p-3 text-xs text-slate-600">${escapeHtml(f.senderName)}<br/><span class="text-slate-400">${escapeHtml(f.contact)}</span></td>
               <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">${escapeHtml(f.status)}</span></td>
               <td class="p-3 text-right whitespace-nowrap">
-                <button onclick="manageFeedbackModal('${f.id}')" class="px-3 py-1.5 bg-royal-900 hover:bg-royal-800 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1"><i data-lucide="message-square-reply" class="w-3.5 h-3.5"></i> ตอบกลับ</button>
-                <button onclick="deleteRecord('feedback', '${f.id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg ml-1" title="ลบ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                <button type="button" onclick="manageFeedbackModal('${f.id}')" class="px-3 py-1.5 bg-royal-900 hover:bg-royal-800 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1"><i data-lucide="message-square-reply" class="w-3.5 h-3.5"></i> ตอบกลับ</button>
+                <button type="button" onclick="deleteRecord('feedback', '${f.id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg ml-1" title="ลบ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
               </td>
             </tr>
           `;
@@ -1706,7 +2025,7 @@
       }
       else if (tab === 'users') {
         title.textContent = 'กำหนดสิทธิ์เข้าใช้งานหลังบ้าน';
-        actions.innerHTML = `<button onclick="editStaffUserModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> เพิ่มผู้ใช้งาน</button>`;
+        actions.innerHTML = `<button type="button" onclick="editStaffUserModal()" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4"></i> เพิ่มผู้ใช้งาน</button>`;
         const permNames = {
           sliders: 'สไลด์', news: 'ข่าวสาร', documents: 'เอกสาร', schools: 'สถานศึกษา',
           personnel: 'บุคลากร', admissions: 'รับสมัครเรียน', feedback: 'เรื่องร้องเรียน',
@@ -1722,8 +2041,8 @@
               <td class="p-3"><div class="flex flex-wrap gap-1 max-w-xs">${permBadges}</div></td>
               <td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-bold ${u.active ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${u.active ? 'เปิดใช้งาน' : 'ระงับสิทธิ์'}</span></td>
               <td class="p-3 text-right whitespace-nowrap">
-                <button onclick="editStaffUserModal('${u.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
-                ${u.username !== 'admin' ? `<button onclick="deleteStaffUser('${u.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                <button type="button" onclick="editStaffUserModal('${u.id}')" class="text-amber-500 hover:bg-amber-50 p-2 rounded-lg"><i data-lucide="edit" class="w-4 h-4"></i></button>
+                ${u.username !== 'admin' ? `<button type="button" onclick="deleteStaffUser('${u.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
               </td>
             </tr>
           `;
@@ -1754,7 +2073,7 @@
                  <label class="block text-[10px] font-bold mb-1 text-slate-500">อัปโหลดไฟล์ใหม่ (รูปภาพ/วิดีโอ MP4)</label>
                  <input type="file" id="heroBgFile" accept="image/*,video/mp4" class="w-full p-2 border rounded-xl bg-white text-sm mb-2"/>
                  <div class="text-center text-[10px] text-slate-400 font-bold">--- หรือระบุลิงก์ ---</div>
-                 <input type="text" name="heroBgUrl" class="w-full p-2 border rounded-xl mt-2 text-sm" placeholder="URL วิดีโอ หรือ YouTube" value="${DB.settings.heroBgUrl || ''}"/>
+                 <input type="text" name="heroBgUrl" class="w-full p-2 border rounded-xl mt-2 text-sm" placeholder="URL วิดีโอ หรือ YouTube" value="${escapeHtml(DB.settings.heroBgUrl || '')}"/>
                </div>
             </div>
             
@@ -1793,21 +2112,34 @@
       renderFrontend();
     }
 
-    // Modal Forms for CRUD
+    // ============================================================================
+    // NEWS CRUD & DYNAMIC CATEGORY MANAGER
+    // ============================================================================
     function editNewsModal(id = null) {
+      ensureDefaultLookups();
       const item = id ? DB.news.find(x => x.id === id) : null;
+      const catOptions = DB.newsCategories.map(c =>
+        `<option value="${escapeHtml(c.id)}" ${item && item.category === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`
+      ).join('');
+
       openModal({
         title: item ? 'แก้ไขข่าวสาร' : 'เพิ่มข่าวใหม่',
         bodyHtml: `
           <form id="form-news" onsubmit="saveNews(event, '${id || ''}')" class="space-y-4">
             <div><label class="block text-xs font-bold mb-1">หัวข้อข่าว *</label><input type="text" name="title" required class="w-full p-2.5 border rounded-xl bg-white" value="${item ? escapeHtml(item.title) : ''}"/></div>
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold mb-1">หมวดหมู่ *</label>
-                <select name="category" class="w-full p-2.5 border rounded-xl bg-white">
-                  <option value="activity" ${item && item.category === 'activity' ? 'selected' : ''}>ข่าวกิจกรรม</option>
-                  <option value="egp" ${item && item.category === 'egp' ? 'selected' : ''}>จัดซื้อจัดจ้าง e-GP</option>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-xs font-bold">หมวดหมู่ *</label>
+                  <button type="button" onclick="toggleQuickAddNewsCat()" class="text-[11px] font-bold text-royal-700 hover:text-royal-900 underline">+ เพิ่มหมวดหมู่ใหม่</button>
+                </div>
+                <select name="category" id="news-category-select" class="w-full p-2.5 border rounded-xl bg-white">
+                  ${catOptions}
                 </select>
+                <div id="quick-add-news-cat-box" class="hidden mt-2 flex gap-1.5">
+                  <input type="text" id="quick-news-cat-input" placeholder="ระบุชื่อหมวดหมู่ใหม่..." class="flex-1 p-2 border rounded-xl bg-white text-xs"/>
+                  <button type="button" onclick="quickAddNewsCategory()" class="px-3 py-1.5 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-xs font-bold">เพิ่ม</button>
+                </div>
               </div>
               <div><label class="block text-xs font-bold mb-1">วันที่ประกาศ *</label><input type="date" name="date" required class="w-full p-2.5 border rounded-xl bg-white" value="${item ? item.date : new Date().toISOString().split('T')[0]}"/></div>
             </div>
@@ -1815,7 +2147,7 @@
             
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
               <p class="text-xs font-bold text-royal-800">เอกสารแนบ / อ่านเพิ่มเติม</p>
-              <div><label class="block text-[10px] font-bold mb-1 text-slate-500">ใส่ลิงก์ภายนอก (Google Drive, โพสต์ Facebook)</label><input type="url" name="externalLink" class="w-full p-2 border rounded-xl bg-white" placeholder="https://..." value="${item && item.externalLink ? item.externalLink : ''}"/></div>
+              <div><label class="block text-[10px] font-bold mb-1 text-slate-500">ใส่ลิงก์ภายนอก (Google Drive, โพสต์ Facebook)</label><input type="url" name="externalLink" class="w-full p-2 border rounded-xl bg-white" placeholder="https://..." value="${item && item.externalLink ? escapeHtml(item.externalLink) : ''}"/></div>
               <div class="text-center text-[10px] text-slate-400 font-bold">--- หรือ ---</div>
               <div><label class="block text-[10px] font-bold mb-1 text-slate-500">อัปโหลดไฟล์เอกสารแนบ (PDF, Word) ในระบบ</label><input type="file" id="news-doc-file" accept=".pdf,.doc,.docx" class="w-full p-2 border rounded-xl bg-white text-sm"/></div>
             </div>
@@ -1831,6 +2163,107 @@
       });
     }
 
+    function toggleQuickAddNewsCat() {
+      const box = document.getElementById('quick-add-news-cat-box');
+      if (box) {
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+          document.getElementById('quick-news-cat-input')?.focus();
+        }
+      }
+    }
+
+    async function quickAddNewsCategory() {
+      const input = document.getElementById('quick-news-cat-input');
+      const label = (input?.value || '').trim();
+      if (!label) {
+        showToast('กรุณาระบุชื่อหมวดหมู่', 'กรอกชื่อหมวดหมู่ข่าวที่ต้องการเพิ่ม', 'error');
+        return;
+      }
+      ensureDefaultLookups();
+      const newCat = { id: generateId('cat'), label };
+      DB.newsCategories.push(newCat);
+      await saveDB();
+
+      const sel = document.getElementById('news-category-select');
+      if (sel) {
+        const opt = document.createElement('option');
+        opt.value = newCat.id;
+        opt.textContent = newCat.label;
+        opt.selected = true;
+        sel.appendChild(opt);
+      }
+      input.value = '';
+      document.getElementById('quick-add-news-cat-box')?.classList.add('hidden');
+      showToast('เพิ่มหมวดหมู่สำเร็จ', `เพิ่มหมวดหมู่ "${label}" เรียบร้อยแล้ว`);
+    }
+
+    function manageNewsCategoriesModal() {
+      ensureDefaultLookups();
+      const listHtml = DB.newsCategories.map((c, idx) => `
+        <div class="flex items-center gap-2 p-2.5 bg-white rounded-xl border border-slate-200">
+          <input type="text" id="edit-cat-label-${idx}" value="${escapeHtml(c.label)}" class="flex-1 p-2 border rounded-lg text-sm"/>
+          <button type="button" onclick="updateNewsCategory(${idx})" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-bold">บันทึก</button>
+          ${DB.newsCategories.length > 1 ? `<button type="button" onclick="deleteNewsCategory(${idx})" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg" title="ลบหมวดหมู่"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+        </div>
+      `).join('');
+
+      openModal({
+        title: 'จัดการหมวดหมู่ข่าวสาร',
+        bodyHtml: `
+          <div class="space-y-4">
+            <form onsubmit="addNewsCategoryFromManager(event)" class="flex gap-2 bg-royal-50 p-3 rounded-2xl border border-royal-100">
+              <input type="text" id="mgr-new-cat-label" required placeholder="พิมพ์ชื่อหมวดหมู่ข่าวใหม่ เช่น ข่าวประชาสัมพันธ์, ทุนการศึกษา..." class="flex-1 p-2.5 border rounded-xl bg-white text-sm"/>
+              <button type="submit" class="px-4 py-2.5 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold whitespace-nowrap">+ เพิ่มหมวดหมู่</button>
+            </form>
+            <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+              <p class="text-xs font-bold text-slate-500">รายการหมวดหมู่ทั้งหมด (${DB.newsCategories.length} หมวดหมู่)</p>
+              ${listHtml}
+            </div>
+          </div>
+        `,
+        footerHtml: `<button type="button" onclick="closeModal(); setBackofficeTab('news');" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-heading font-medium">ปิดหน้าต่าง</button>`
+      });
+    }
+
+    async function addNewsCategoryFromManager(e) {
+      e.preventDefault();
+      const input = document.getElementById('mgr-new-cat-label');
+      const label = (input?.value || '').trim();
+      if (!label) return;
+      ensureDefaultLookups();
+      DB.newsCategories.push({ id: generateId('cat'), label });
+      await saveDB();
+      showToast('เพิ่มหมวดหมู่สำเร็จ', `เพิ่มหมวดหมู่ "${label}" แล้ว`);
+      manageNewsCategoriesModal();
+    }
+
+    async function updateNewsCategory(idx) {
+      const newLabel = (document.getElementById(`edit-cat-label-${idx}`)?.value || '').trim();
+      if (!newLabel) {
+        showToast('ข้อผิดพลาด', 'ชื่อหมวดหมู่ต้องไม่ว่างเปล่า', 'error');
+        return;
+      }
+      const cat = DB.newsCategories[idx];
+      if (!cat) return;
+      cat.label = newLabel;
+      // อัปเดตชื่อหมวดหมู่ให้กับข่าวเดิมในฐานข้อมูลอัตโนมัติ
+      DB.news.forEach(n => {
+        if (n.category === cat.id) n.categoryLabel = newLabel;
+      });
+      await saveDB();
+      showToast('บันทึกสำเร็จ', `เปลี่ยนชื่อหมวดหมู่เป็น "${newLabel}" แล้ว`);
+      manageNewsCategoriesModal();
+    }
+
+    async function deleteNewsCategory(idx) {
+      if (DB.newsCategories.length <= 1) return;
+      const removed = DB.newsCategories.splice(idx, 1)[0];
+      await saveDB();
+      showToast('ลบหมวดหมู่แล้ว', `ลบหมวดหมู่ "${removed.label}" ออกจากระบบแล้ว`);
+      manageNewsCategoriesModal();
+    }
+
     async function saveNews(e, editId) {
       e.preventDefault();
       const btn = document.getElementById('btn-save-news');
@@ -1838,8 +2271,11 @@
 
       const fd = new FormData(e.target);
       const cat = fd.get('category');
+      ensureDefaultLookups();
+      const catObj = DB.newsCategories.find(c => c.id === cat);
+      const catLabel = catObj ? catObj.label : (cat === 'egp' ? 'จัดซื้อจัดจ้าง e-GP' : 'ข่าวกิจกรรม');
       
-      let coverData = editId ? DB.news.find(x => x.id === editId).imageUrl : `https://placehold.co/600x400/${cat === 'activity'?'059669':'b45309'}/ffffff?text=New+Post`;
+      let coverData = editId ? DB.news.find(x => x.id === editId).imageUrl : `https://placehold.co/600x400/${cat === 'egp'?'b45309':'059669'}/ffffff?text=New+Post`;
       let finalExternalLink = fd.get('externalLink');
 
       const coverInput = document.getElementById('news-file');
@@ -1853,7 +2289,7 @@
         if (idx > -1) {
           DB.news[idx].title = fd.get('title');
           DB.news[idx].category = cat;
-          DB.news[idx].categoryLabel = cat === 'activity' ? 'ข่าวกิจกรรม' : 'จัดซื้อจัดจ้าง e-GP';
+          DB.news[idx].categoryLabel = catLabel;
           DB.news[idx].summary = fd.get('summary');
           DB.news[idx].date = fd.get('date');
           DB.news[idx].imageUrl = coverData;
@@ -1861,7 +2297,7 @@
         }
       } else {
         DB.news.unshift({
-          id: generateId('news'), title: fd.get('title'), category: cat, categoryLabel: cat === 'activity' ? 'ข่าวกิจกรรม' : 'จัดซื้อจัดจ้าง e-GP',
+          id: generateId('news'), title: fd.get('title'), category: cat, categoryLabel: catLabel,
           summary: fd.get('summary'), date: fd.get('date'), imageUrl: coverData, externalLink: finalExternalLink
         });
       }
@@ -1884,7 +2320,7 @@
             
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
               <p class="text-xs font-bold text-royal-800">แหล่งที่มาของไฟล์</p>
-              <div><label class="block text-[10px] font-bold mb-1 text-slate-500">ลิงก์ภายนอก (เช่น Google Drive)</label><input type="url" name="externalLink" class="w-full p-2 border rounded-xl bg-white" placeholder="https://..." value="${item?.externalLink || ''}"/></div>
+              <div><label class="block text-[10px] font-bold mb-1 text-slate-500">ลิงก์ภายนอก (เช่น Google Drive)</label><input type="url" name="externalLink" class="w-full p-2 border rounded-xl bg-white" placeholder="https://..." value="${item?.externalLink ? escapeHtml(item.externalLink) : ''}"/></div>
               <div class="text-center text-[10px] text-slate-400 font-bold">--- หรือ ---</div>
               <div><label class="block text-[10px] font-bold mb-1 text-slate-500">อัปโหลดไฟล์เข้าระบบ (PDF, Word)</label><input type="file" id="doc-file" accept=".pdf,.doc,.docx" class="w-full p-2 border rounded-xl bg-white text-sm" /></div>
             </div>
@@ -1910,7 +2346,7 @@
 
       if (fileInput.files.length > 0) {
         finalUrl = await handleFileUpload(fileInput.files[0]);
-        finalExtLink = ''; // Priority on file upload
+        finalExtLink = '';
       } else if (extLink) {
         finalUrl = extLink;
         finalExtLink = extLink;
@@ -1999,14 +2435,14 @@
       }
     }
 
-    async function deleteSlider(index) {
-      if(confirm('ยืนยันการลบภาพสไลด์นี้?')) {
+    function deleteSlider(index) {
+      confirmActionModal('ยืนยันการลบภาพสไลด์', 'คุณต้องการลบสื่อสไลด์รายการนี้ใช่หรือไม่?', async () => {
         DB.sliders.splice(index, 1);
         await saveDB();
         setBackofficeTab('sliders');
         showToast('ลบสำเร็จ', 'ลบภาพสไลด์แล้ว');
         initHeroSlider();
-      }
+      });
     }
 
     // Modal Form for Schools
@@ -2028,7 +2464,7 @@
             
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 mt-2">
               <p class="text-xs font-bold text-royal-800">รายละเอียดเพิ่มเติม (ลิงก์ หรือ ไฟล์แนบ)</p>
-              <div><label class="block text-[10px] font-bold mb-1 text-slate-500">ใส่ลิงก์ภายนอก (เช่น เว็บไซต์โรงเรียน หรือ Facebook)</label><input type="url" name="externalLink" class="w-full p-2 border rounded-xl bg-white text-sm" placeholder="https://..." value="${item && item.externalLink ? item.externalLink : ''}"/></div>
+              <div><label class="block text-[10px] font-bold mb-1 text-slate-500">ใส่ลิงก์ภายนอก (เช่น เว็บไซต์โรงเรียน หรือ Facebook)</label><input type="url" name="externalLink" class="w-full p-2 border rounded-xl bg-white text-sm" placeholder="https://..." value="${item && item.externalLink ? escapeHtml(item.externalLink) : ''}"/></div>
               <div class="text-center text-[10px] text-slate-400 font-bold">--- หรือ ---</div>
               <div><label class="block text-[10px] font-bold mb-1 text-slate-500">อัปโหลดไฟล์เอกสารในระบบ (PDF, Word)</label><input type="file" id="school-doc-file" accept=".pdf,.doc,.docx" class="w-full p-2 border rounded-xl bg-white text-sm"/></div>
             </div>
@@ -2051,18 +2487,15 @@
 
       const fd = new FormData(e.target);
       
-      // Handle Cover Image
       let coverData = editId ? DB.schools.find(x => x.id === editId).coverUrl : `https://placehold.co/600x400/4c1d95/ffffff?text=New+School`;
       const fileInput = document.getElementById('school-file');
       if (fileInput.files.length > 0) coverData = await handleFileUpload(fileInput.files[0]);
 
-      // Handle External Link or Document Upload
       let linkValue = fd.get('externalLink');
       const docInput = document.getElementById('school-doc-file');
       if (docInput && docInput.files.length > 0) {
          linkValue = await handleFileUpload(docInput.files[0]);
       } else if (editId && !linkValue && !docInput.files.length) {
-         // Keep existing link if not overwritten
          const existingSchool = DB.schools.find(x => x.id === editId);
          if(existingSchool.externalLink) linkValue = existingSchool.externalLink;
       }
@@ -2093,16 +2526,46 @@
       showToast('บันทึกสำเร็จ', editId ? 'แก้ไขข้อมูลสถานศึกษาแล้ว' : 'เพิ่มสถานศึกษาลงในระบบแล้ว');
     }
 
-    // Modal Form for Personnel
+    // ============================================================================
+    // PERSONNEL CRUD & DYNAMIC LEVEL MANAGER
+    // ============================================================================
+    function getDescendantPersonnelIds(rootId) {
+      const descendants = new Set();
+      if (!rootId) return descendants;
+      const queue = [rootId];
+      while (queue.length > 0) {
+        const current = queue.shift();
+        DB.personnel.forEach(p => {
+          if (p.parentId === current && !descendants.has(p.id)) {
+            descendants.add(p.id);
+            queue.push(p.id);
+          }
+        });
+      }
+      return descendants;
+    }
+
     function editPersonnelModal(id = null) {
+      ensureDefaultLookups();
       const item = id ? DB.personnel.find(x => x.id === id) : null;
+      const maxCode = DB.personnelLevels.reduce((max, l) => Math.max(max, Number(l.code)), -1);
+
+      const levelOptions = DB.personnelLevels.map(l =>
+        `<option value="${l.code}" ${item && Number(item.levelCode) === Number(l.code) ? 'selected' : ''}>${l.code} - ${escapeHtml(l.label)}</option>`
+      ).join('');
+
+      // ป้องกันการผูกสายบังคับบัญชาแบบวนลูป (ห้ามเลือกตนเองหรือลูกน้องของตนเองเป็นหัวหน้า)
+      const excludedIds = getDescendantPersonnelIds(id);
+      if (id) excludedIds.add(id);
+
       let parentOptions = '<option value="">-- ไม่มี (ระดับสูงสุด) --</option>';
-      DB.personnel.forEach(p => {
-        if (p.id !== id) {
+      [...DB.personnel]
+        .filter(p => !excludedIds.has(p.id))
+        .sort((a, b) => Number(a.levelCode) - Number(b.levelCode))
+        .forEach(p => {
           let selected = (item && item.parentId === p.id) ? 'selected' : '';
-          parentOptions += `<option value="${p.id}" ${selected}>${escapeHtml(p.name)} (${escapeHtml(p.position)})</option>`;
-        }
-      });
+          parentOptions += `<option value="${escapeHtml(p.id)}" ${selected}>[ระดับ ${p.levelCode}] ${escapeHtml(p.name)} (${escapeHtml(p.position)})</option>`;
+        });
 
       openModal({
         title: item ? 'แก้ไขบุคลากร' : 'เพิ่มบุคลากร (โครงสร้างต้นไม้)',
@@ -2112,15 +2575,18 @@
             <div><label class="block text-xs font-bold mb-1">ตำแหน่ง *</label><input type="text" name="position" required class="w-full p-2.5 border rounded-xl bg-white" placeholder="เช่น หัวหน้าฝ่าย..." value="${item ? escapeHtml(item.position) : ''}"/></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold mb-1">ระดับชั้นตำแหน่ง *</label>
-                <select name="levelCode" required class="w-full p-2.5 border rounded-xl bg-white">
-                  <option value="0" ${item && item.levelCode === 0 ? 'selected' : ''}>0 - นายกเทศมนตรี / คณะผู้บริหารเทศบาล</option>
-                  <option value="1" ${item && item.levelCode === 1 ? 'selected' : ''}>1 - รองนายกเทศมนตรี</option>
-                  <option value="2" ${item && item.levelCode === 2 ? 'selected' : ''}>2 - ผู้บริหารระดับสูง (ผู้อำนวยการ)</option>
-                  <option value="3" ${item && item.levelCode === 3 ? 'selected' : ''}>3 - ผู้บริหารส่วน (รองผู้อำนวยการ)</option>
-                  <option value="4" ${item && item.levelCode === 4 ? 'selected' : ''}>4 - ฝ่ายงาน (หัวหน้าฝ่าย)</option>
-                  <option value="5" ${item && item.levelCode === 5 ? 'selected' : ''}>5 - กลุ่มงาน (เจ้าหน้าที่/บุคลากร)</option>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-xs font-bold">ระดับชั้นตำแหน่ง *</label>
+                  <button type="button" onclick="toggleQuickAddPersonnelLevel()" class="text-[11px] font-bold text-royal-700 hover:text-royal-900 underline">+ เพิ่มระดับชั้น</button>
+                </div>
+                <select name="levelCode" id="personnel-level-select" required class="w-full p-2.5 border rounded-xl bg-white">
+                  ${levelOptions}
                 </select>
+                <div id="quick-add-level-box" class="hidden mt-2 p-2 rounded-xl bg-royal-50 border border-royal-100 flex flex-wrap gap-1.5">
+                  <input type="number" id="quick-level-code" value="${maxCode + 1}" class="w-16 p-1.5 border rounded-lg bg-white text-xs text-center font-bold" placeholder="เลข"/>
+                  <input type="text" id="quick-level-label" class="flex-1 min-w-[110px] p-1.5 border rounded-lg bg-white text-xs" placeholder="ชื่อระดับชั้นใหม่..."/>
+                  <button type="button" onclick="quickAddPersonnelLevel()" class="px-2.5 py-1.5 bg-royal-900 hover:bg-royal-800 text-white rounded-lg text-xs font-bold">เพิ่ม</button>
+                </div>
               </div>
               <div>
                 <label class="block text-xs font-bold mb-1 text-royal-700">ภายใต้สายการบังคับบัญชาของ (หัวหน้างาน)</label>
@@ -2137,15 +2603,149 @@
       });
     }
 
+    function toggleQuickAddPersonnelLevel() {
+      const box = document.getElementById('quick-add-level-box');
+      if (box) {
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+          const maxCode = DB.personnelLevels.reduce((max, l) => Math.max(max, Number(l.code)), -1);
+          const codeInput = document.getElementById('quick-level-code');
+          if (codeInput) codeInput.value = maxCode + 1;
+          document.getElementById('quick-level-label')?.focus();
+        }
+      }
+    }
+
+    async function quickAddPersonnelLevel() {
+      const codeVal = document.getElementById('quick-level-code')?.value;
+      const label = (document.getElementById('quick-level-label')?.value || '').trim();
+      const code = parseInt(codeVal, 10);
+      if (isNaN(code) || !label) {
+        showToast('ข้อมูลไม่ครบ', 'กรุณาระบุเลขระดับและชื่อระดับชั้นตำแหน่ง', 'error');
+        return;
+      }
+      ensureDefaultLookups();
+      if (DB.personnelLevels.some(l => Number(l.code) === code)) {
+        showToast('เลขระดับซ้ำ', `มีระดับชั้นหมายเลข ${code} อยู่ในระบบแล้ว`, 'error');
+        return;
+      }
+      DB.personnelLevels.push({ code, label });
+      DB.personnelLevels.sort((a, b) => Number(a.code) - Number(b.code));
+      await saveDB();
+
+      const sel = document.getElementById('personnel-level-select');
+      if (sel) {
+        sel.innerHTML = DB.personnelLevels.map(l =>
+          `<option value="${l.code}" ${Number(l.code) === code ? 'selected' : ''}>${l.code} - ${escapeHtml(l.label)}</option>`
+        ).join('');
+      }
+      document.getElementById('quick-level-label').value = '';
+      document.getElementById('quick-add-level-box')?.classList.add('hidden');
+      showToast('เพิ่มระดับชั้นสำเร็จ', `เพิ่มระดับชั้น "${code} - ${label}" แล้ว`);
+    }
+
+    function managePersonnelLevelsModal() {
+      ensureDefaultLookups();
+      const maxCode = DB.personnelLevels.reduce((max, l) => Math.max(max, Number(l.code)), -1);
+
+      const listHtml = DB.personnelLevels.map((l, idx) => `
+        <div class="flex items-center gap-2 p-2.5 bg-white rounded-xl border border-slate-200">
+          <input type="number" id="edit-lvl-code-${idx}" value="${l.code}" class="w-16 p-2 border rounded-lg text-sm text-center font-bold" title="ลำดับระดับ (เลขน้อยอยู่บนสุด)"/>
+          <input type="text" id="edit-lvl-label-${idx}" value="${escapeHtml(l.label)}" class="flex-1 p-2 border rounded-lg text-sm" placeholder="ชื่อระดับชั้นตำแหน่ง"/>
+          <button type="button" onclick="updatePersonnelLevel(${idx})" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-bold">บันทึก</button>
+          ${DB.personnelLevels.length > 1 ? `<button type="button" onclick="deletePersonnelLevel(${idx})" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg" title="ลบระดับชั้น"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+        </div>
+      `).join('');
+
+      openModal({
+        title: 'จัดการระดับชั้นตำแหน่ง (โครงสร้างบุคลากร)',
+        bodyHtml: `
+          <div class="space-y-4">
+            <form onsubmit="addPersonnelLevelFromManager(event)" class="flex gap-2 bg-royal-50 p-3 rounded-2xl border border-royal-100">
+              <input type="number" id="mgr-new-lvl-code" required value="${maxCode + 1}" class="w-20 p-2.5 border rounded-xl bg-white text-sm text-center font-bold" placeholder="เลขระดับ"/>
+              <input type="text" id="mgr-new-lvl-label" required placeholder="ชื่อระดับชั้นตำแหน่งใหม่ เช่น ที่ปรึกษา, พนักงานจ้าง..." class="flex-1 p-2.5 border rounded-xl bg-white text-sm"/>
+              <button type="submit" class="px-4 py-2.5 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-sm font-bold whitespace-nowrap">+ เพิ่มระดับ</button>
+            </form>
+            <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+              <p class="text-xs font-bold text-slate-500">ระดับชั้นตำแหน่งทั้งหมด (${DB.personnelLevels.length} ระดับ) — เลขน้อยอยู่ลำดับบนสุด (0 = ผู้บังคับบัญชาสูงสุด)</p>
+              ${listHtml}
+            </div>
+          </div>
+        `,
+        footerHtml: `<button type="button" onclick="closeModal(); setBackofficeTab('personnel');" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-sm font-heading font-medium">ปิดหน้าต่าง</button>`
+      });
+    }
+
+    async function addPersonnelLevelFromManager(e) {
+      e.preventDefault();
+      const code = parseInt(document.getElementById('mgr-new-lvl-code')?.value, 10);
+      const label = (document.getElementById('mgr-new-lvl-label')?.value || '').trim();
+      if (isNaN(code) || !label) return;
+
+      ensureDefaultLookups();
+      if (DB.personnelLevels.some(l => Number(l.code) === code)) {
+        showToast('เลขระดับซ้ำ', `มีระดับชั้นหมายเลข ${code} อยู่ในระบบแล้ว กรุณาใช้เลขอื่น`, 'error');
+        return;
+      }
+      DB.personnelLevels.push({ code, label });
+      DB.personnelLevels.sort((a, b) => Number(a.code) - Number(b.code));
+      await saveDB();
+      showToast('เพิ่มระดับชั้นสำเร็จ', `เพิ่มระดับชั้น "${code} - ${label}" แล้ว`);
+      managePersonnelLevelsModal();
+    }
+
+    async function updatePersonnelLevel(idx) {
+      const newCode = parseInt(document.getElementById(`edit-lvl-code-${idx}`)?.value, 10);
+      const newLabel = (document.getElementById(`edit-lvl-label-${idx}`)?.value || '').trim();
+      if (isNaN(newCode) || !newLabel) {
+        showToast('ข้อผิดพลาด', 'กรุณาระบุเลขระดับและชื่อระดับชั้นให้ครบถ้วน', 'error');
+        return;
+      }
+      const oldLevel = DB.personnelLevels[idx];
+      if (!oldLevel) return;
+
+      if (DB.personnelLevels.some((l, i) => i !== idx && Number(l.code) === newCode)) {
+        showToast('เลขระดับซ้ำ', `มีระดับชั้นหมายเลข ${newCode} อยู่ในระบบแล้ว`, 'error');
+        return;
+      }
+
+      const oldCode = Number(oldLevel.code);
+      oldLevel.code = newCode;
+      oldLevel.label = newLabel;
+
+      // อัปเดตบุคลากรเดิมที่อยู่ในระดับชั้นนี้ให้อัตโนมัติ
+      DB.personnel.forEach(p => {
+        if (Number(p.levelCode) === oldCode) {
+          p.levelCode = newCode;
+          p.level = newLabel;
+        }
+      });
+
+      DB.personnelLevels.sort((a, b) => Number(a.code) - Number(b.code));
+      await saveDB();
+      showToast('บันทึกสำเร็จ', `อัปเดตระดับชั้นเป็น "${newCode} - ${newLabel}" แล้ว`);
+      managePersonnelLevelsModal();
+    }
+
+    async function deletePersonnelLevel(idx) {
+      if (DB.personnelLevels.length <= 1) return;
+      const removed = DB.personnelLevels.splice(idx, 1)[0];
+      await saveDB();
+      showToast('ลบระดับชั้นแล้ว', `ลบระดับชั้น "${removed.label}" ออกจากรายการแล้ว`);
+      managePersonnelLevelsModal();
+    }
+
     async function savePersonnel(e, editId) {
       e.preventDefault();
       const btn = document.getElementById('btn-save-personnel');
       btn.innerText = 'กำลังอัปโหลด...'; btn.disabled = true;
 
       const fd = new FormData(e.target);
-      const lvlCode = parseInt(fd.get('levelCode'));
+      const lvlCode = parseInt(fd.get('levelCode'), 10);
       const parentId = fd.get('parentId') || null;
-      const lvlNames = { 0: 'นายกเทศมนตรี', 1: 'รองนายกเทศมนตรี', 2: 'ผู้บริหารระดับสูง', 3: 'ผู้บริหารส่วน', 4: 'ฝ่ายงาน', 5: 'กลุ่มงาน' };
+      ensureDefaultLookups();
+      const lvlObj = DB.personnelLevels.find(l => Number(l.code) === lvlCode);
+      const lvlName = lvlObj ? lvlObj.label : `ระดับ ${lvlCode}`;
       
       let photoData = editId ? DB.personnel.find(x => x.id === editId).photoUrl : `https://placehold.co/400x400/f8fafc/64748b?text=New+Staff`;
       const fileInput = document.getElementById('person-file');
@@ -2156,13 +2756,13 @@
         if (idx > -1) {
             Object.assign(DB.personnel[idx], {
                name: fd.get('name'), position: fd.get('position'), levelCode: lvlCode,
-               level: lvlNames[lvlCode], photoUrl: photoData, parentId: parentId
+               level: lvlName, photoUrl: photoData, parentId: parentId
             });
         }
       } else {
         DB.personnel.push({
           id: generateId('per'), name: fd.get('name'), position: fd.get('position'),
-          levelCode: lvlCode, level: lvlNames[lvlCode], photoUrl: photoData, parentId: parentId
+          levelCode: lvlCode, level: lvlName, photoUrl: photoData, parentId: parentId
         });
       }
       
@@ -2172,14 +2772,14 @@
       showToast('บันทึกสำเร็จ', editId ? 'แก้ไขข้อมูลบุคลากรแล้ว' : 'เพิ่มบุคลากรเรียบร้อย');
     }
 
-    async function deleteRecord(table, id) {
-      if(confirm('ยืนยันการลบข้อมูลนี้?')) {
+    function deleteRecord(table, id) {
+      confirmActionModal('ยืนยันการลบข้อมูล', 'คุณต้องการลบข้อมูลรายการนี้ใช่หรือไม่? เมื่อลบแล้วจะไม่สามารถกู้คืนได้', async () => {
         DB[table] = DB[table].filter(item => item.id !== id);
         await saveDB();
         updateBackofficeBadges();
         setBackofficeTab(table);
         showToast('ลบสำเร็จ', 'ข้อมูลถูกลบออกจากระบบแล้ว');
-      }
+      });
     }
 
     async function approveAdmission(id) {
@@ -2261,7 +2861,7 @@
     }
 
     async function submitStaffReply(id) {
-       const form = document.querySelector('form');
+       const form = document.querySelector('#modal-body form');
        const text = (form.querySelector('[name="replyText"]')?.value || '').trim();
        const status = form.querySelector('[name="status"]')?.value;
 
@@ -2379,17 +2979,18 @@
       }
 
       await saveDB();
+      closeModal();
       setBackofficeTab('users');
       showToast('บันทึกสำเร็จ', 'บันทึกข้อมูลและสิทธิ์ผู้ใช้งานเรียบร้อย');
     }
 
-    async function deleteStaffUser(id) {
-      if (confirm('ยืนยันการลบบัญชีผู้ใช้งานนี้?')) {
+    function deleteStaffUser(id) {
+      confirmActionModal('ยืนยันการลบบัญชีผู้ใช้งาน', 'คุณต้องการลบบัญชีเจ้าหน้าที่นี้ใช่หรือไม่?', async () => {
         DB.staffUsers = DB.staffUsers.filter(u => u.id !== id);
         await saveDB();
         setBackofficeTab('users');
         showToast('ลบสำเร็จ', 'ลบบัญชีผู้ใช้งานเรียบร้อยแล้ว');
-      }
+      });
     }
 
     async function connectSupabaseAuto() {
@@ -2399,11 +3000,12 @@
               const { data, error } = await supabaseClient.from('site_settings').select('value').eq('key', 'full_app_db').single();
               
               if (!error && data && data.value) {
-                  DB = JSON.parse(data.value);
+                  const parsed = JSON.parse(data.value);
+                  DB = { ...DB, ...parsed };
                   isConnected = true;
               } else if (error && error.code === 'PGRST116') {
-                  // No data, initialize first time with default admin
                   DB.staffUsers.push({ id: 'u1', name: 'ผู้ดูแลระบบ', username: 'admin', password: '123', role: 'SUPER_ADMIN', roleLabel: 'ผู้ดูแลระบบสูงสุด', permissions: [], active: true });
+                  ensureDefaultLookups();
                   await supabaseClient.from('site_settings').upsert({ key: 'full_app_db', value: JSON.stringify(DB) });
                   isConnected = true;
               } else {
@@ -2415,6 +3017,7 @@
       } else {
           console.warn("No valid Supabase keys provided.");
       }
+      ensureDefaultLookups();
       renderFrontend();
     }
 
@@ -2424,7 +3027,6 @@
     let deferredPwaPrompt = null;
 
     function initPWA() {
-      // 1. สร้าง Web App Manifest แบบไดนามิก (ทำงานได้ในไฟล์เดียว)
       try {
         const manifestData = {
           name: 'สำนักการศึกษา เทศบาลนครพิษณุโลก',
@@ -2459,21 +3061,16 @@
         console.warn('Manifest setup skipped:', err);
       }
 
-      // 2. ลงทะเบียน Service Worker (กรณีวางไฟล์ sw.js ไว้บนโฮสติ้ง HTTPS)
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // ข้ามอย่างเงียบๆ หากยังไม่ได้สร้างไฟล์ sw.js แยก
-        });
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
-      // 3. ซ่อนปุ่มติดตั้งหากกำลังเปิดใช้งานในโหมดแอป (Standalone) อยู่แล้ว
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const installBtn = document.getElementById('btn-install-pwa');
       if (isStandalone && installBtn) {
         installBtn.classList.add('hidden');
       }
 
-      // 4. ดักจับเหตุการณ์จาก Google Chrome เมื่อพร้อมให้ติดตั้งแอป
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPwaPrompt = e;
@@ -2483,7 +3080,6 @@
         }
       });
 
-      // 5. แจ้งเตือนเมื่อผู้ใช้ติดตั้งแอปเสร็จสมบูรณ์
       window.addEventListener('appinstalled', () => {
         deferredPwaPrompt = null;
         if (installBtn) installBtn.classList.add('hidden');
@@ -2492,7 +3088,6 @@
     }
 
     async function triggerPwaInstall() {
-      // กรณี Chrome พร้อมแสดงหน้าต่างติดตั้งอัตโนมัติ
       if (deferredPwaPrompt) {
         try {
           deferredPwaPrompt.prompt();
@@ -2507,13 +3102,12 @@
         }
       }
 
-      // กรณีเปิดบน iOS Safari หรือยังไม่รองรับปุ่มติดตั้งอัตโนมัติ ให้แสดงคู่มือสั้นๆ
       openModal({
         title: 'วิธีติดตั้งเว็บไซต์เป็นแอปพลิเคชัน',
         bodyHtml: `
           <div class="space-y-4 text-sm text-slate-700">
             <div class="flex items-center gap-3 p-3.5 bg-royal-50 rounded-2xl border border-royal-100">
-              <img src="https://img1.pic.in.th/images/logo2856b5a35c712c5ef.png" class="w-12 h-12 object-contain shrink-0" />
+              <img src="https://img1.pic.in.th/images/logo2856b5a35c712c5ef.png" class="w-12 h-12 object-contain shrink-0" alt="โลโก้" />
               <div>
                 <p class="font-heading font-bold text-royal-950">สำนักการศึกษา เทศบาลนครพิษณุโลก</p>
                 <p class="text-xs text-slate-500">ติดตั้งไว้บนหน้าจอหลักเพื่อเข้าใช้งานได้สะดวกรวดเร็วยิ่งขึ้น</p>
